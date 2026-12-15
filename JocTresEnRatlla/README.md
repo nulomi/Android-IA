@@ -107,10 +107,6 @@ El projecte aplica **MVVM amb model separat**:
 - **`BoardGrid`**: tauler 3x3 amb `LazyVerticalGrid(GridCells.Fixed(3))`.
 - **`CellItemView`**: cada casella, clicable si està buida i el joc no ha acabat.
 
-### Captura de l'app en funcionament
-
-_(Substitueix aquest text per la captura o GIF.)_
-![Captura del joc](docs/screenshot.png)
 
 ---
 
