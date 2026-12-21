@@ -12,7 +12,7 @@ Pràctica de l'assignatura **A1 · Programació de dispositius mòbils** (DAM2).
 | Pantalla inicial | Pensant... |
 |:---:|:---:|
 | <img src="docs/img/01-inicial.png" width="260"> | <img src="docs/img/02-pensant.png" width="260"> |
-| Camp de text, botó «Pregunta» i zona de resposta buida | Mentre espera: «Pensant...» i el botó i el camp deshabilitats |
+| En obrir l'app es veu la pantalla de càrrega (splash) amb la icona; tot seguit apareixen el camp de text, el botó «Pregunta» i la zona de resposta buida | Mentre espera: «Pensant...» i el botó i el camp deshabilitats |
 
 | Resposta del model | Error de connexió |
 |:---:|:---:|
@@ -141,8 +141,9 @@ Comprovació: `netstat -ano | findstr 11434` ha de mostrar `0.0.0.0:11434` en ll
    curl http://localhost:11434/api/generate -d "{\"model\":\"llama3.2:latest\",\"prompt\":\"Hola\",\"stream\":false}"
    ```
 
-3. Obrir la carpeta `OllamaChat` amb **Android Studio**, esperar la sincronització de Gradle
-   i prémer **Run ▶** amb un emulador o un mòbil connectat.
+3. Obrir la carpeta `OllamaChat` (no la carpeta pare `examenA1`, que només conté els PDFs) amb
+   **Android Studio**, esperar la sincronització de Gradle i prémer **Run ▶** amb un emulador o un
+   mòbil connectat.
 
 4. Escriure una pregunta, prémer **«Pregunta»** i esperar la resposta.
 
@@ -157,6 +158,8 @@ Comprovació: `netstat -ano | findstr 11434` ha de mostrar `0.0.0.0:11434` en ll
 | La UI no s'actualitzava | Canviar camps dins del mateix objecte d'estat | Estat immutable amb `.copy(...)` + `StateFlow` |
 | L'app es tancava si fallava la connexió | Excepció no controlada | `try/catch` al ViewModel que deixa el missatge a `UiState.error` |
 | `response` buit | Amb `stream: true` el servidor retorna diversos JSON (NDJSON) | Enviar `"stream": false` per rebre una sola resposta |
+| Connexió rebutjada a `10.0.2.2:11434` en un emulador amb Android 17 | Amb `targetSdk = 37`, Android 17 exigeix el permís runtime `ACCESS_LOCAL_NETWORK` per accedir a la xarxa local | Es compila amb `compileSdk = 37` però s'apunta a `targetSdk = 36`, on el permís `INTERNET` ja permet arribar a `10.0.2.2` |
+| Android Studio no sincronitza: «The project is using an incompatible version (AGP 9.5.3)... Latest supported version is AGP 9.4.0» | Android Studio 2026.2.1 (AI-262) només admet fins a l'AGP 9.4.0; el projecte s'havia creat amb AGP 9.5.3 | Fixar `agp = "9.4.0"` a `gradle/libs.versions.toml` (amb Gradle 9.6.0) i obrir la carpeta `OllamaChat` amb Android Studio |
 
 ---
 
