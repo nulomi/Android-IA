@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">OllamaChat</string>
+    <string name="subtitle">Pregunta-li alguna cosa al model local</string>
+    <string name="empty_state">Encara no hi ha cap pregunta. Escriu-ne una a baix i prem «Pregunta».</string>
+    <string name="input_label">Escriu la pregunta</string>
+    <string name="send_button">Pregunta</string>
+    <string name="thinking">Pensant...</string>
+    <string name="you">Tu</string>
+    <string name="ollama">Ollama</string>
+</resources>
